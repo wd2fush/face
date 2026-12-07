@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}统计看板{% endblock %}
+
+{% block content %}
+<h5 class="mb-3">今日识别概况</h5>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">识别总次数</div>
+      <div class="fs-3 fw-bold" id="card-total">0</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">识别成功</div>
+      <div class="fs-3 fw-bold text-success" id="card-success">0</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">识别失败</div>
+      <div class="fs-3 fw-bold text-danger" id="card-failed">0</div>
+    </div></div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="card text-center shadow-sm"><div class="card-body">
+      <div class="text-muted small">识别成功率</div>
+      <div class="fs-3 fw-bold text-primary" id="card-rate">0%</div>
+    </div></div>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6>今日结果分布</h6>
+      <div id="pie" style="height: 320px;"></div>
+    </div></div>
+  </div>
+  <div class="col-lg-7">
+    <div class="card shadow-sm"><div class="card-body">
+      <h6>近 7 天识别次数</h6>
+      <div id="bar" style="height: 320px;"></div>
+    </div></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'vendor/echarts.min.js' %}"></script>
+<script src="{% static 'js/dashboard.js' %}"></script>
+{% endblock %}

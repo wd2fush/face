@@ -1,0 +1,45 @@
+.camera-video {
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: #000;
+  border-radius: 8px;
+}
+
+.result-image {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 6px;
+}
+
+.toast-box {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2000;
+  padding: 10px 16px;
+  max-width: 360px;
+  border-radius: 6px;
+  color: #fff;
+  background: #333;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: all .2s;
+  pointer-events: none;
+}
+
+.toast-box.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast-box.error { background: #dc3545; }
+.toast-box.success { background: #198754; }
+
+.record-thumb {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+}

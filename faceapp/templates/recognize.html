@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}人脸识别{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-body text-center">
+        <video id="video" class="camera-video" autoplay playsinline muted></video>
+        <canvas id="canvas" class="d-none"></canvas>
+        <div class="mt-3 d-flex justify-content-center gap-2">
+          <button id="btn-open" class="btn btn-primary">打开摄像头</button>
+          <button id="btn-close" class="btn btn-outline-secondary" disabled>关闭摄像头</button>
+          <button id="btn-recognize" class="btn btn-success" disabled>开始识别</button>
+        </div>
+        <p class="text-muted small mt-2 mb-0">请保证光线充足、正对镜头、画面中只有一人。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header">识别结果</div>
+      <div class="card-body" id="result-box">
+        <p class="text-muted mb-0">请先打开摄像头，正对镜头后点击"开始识别"。</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script src="{% static 'js/camera.js' %}"></script>
+{% endblock %}

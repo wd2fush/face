@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 虚拟环境
+venv/
+.venv/
+
+# Django 运行时数据
+media/
+*.sqlite3
+*.log
+
+# 环境变量与编辑器
+.env
+.uploads/
+.idea/
+.vscode/
